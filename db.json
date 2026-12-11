@@ -1,0 +1,49 @@
+{
+  "monitors": [
+    {
+      "id": 2,
+      "name": "Shivajinagar",
+      "location": "Pune",
+      "installedOn": "2024-02-19",
+      "online": true,
+      "pm25": 58.3,
+      "lastSyncAt": "2026-12-11T09:25:00"
+    },
+    {
+      "id": 3,
+      "name": "Hebbal Lake",
+      "location": "Bengaluru",
+      "installedOn": "2024-06-07",
+      "online": true,
+      "pm25": 24.6,
+      "lastSyncAt": "2026-12-11T09:28:00"
+    },
+    {
+      "id": 4,
+      "name": "Ballygunge",
+      "location": "Kolkata",
+      "installedOn": "2023-08-21",
+      "online": false,
+      "pm25": 95.2,
+      "lastSyncAt": "2026-12-09T17:40:00"
+    },
+    {
+      "id": 5,
+      "name": "Test Bench",
+      "location": "Munnar",
+      "installedOn": "2025-01-15",
+      "online": true,
+      "pm25": 0,
+      "lastSyncAt": "2026-12-11T09:10:00"
+    },
+    {
+      "name": "Anuja",
+      "location": "asads",
+      "installedOn": "2026-12-10",
+      "online": true,
+      "pm25": 11,
+      "lastSyncAt": null,
+      "id": 6
+    }
+  ]
+}

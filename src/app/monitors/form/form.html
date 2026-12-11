@@ -1,0 +1,88 @@
+
+<form [formGroup]="monitorForm" (ngSubmit)="onSave()">
+
+  <h2>Add Monitor</h2>
+
+  <div>
+    <label for="name">Name </label>
+    <input
+      #nameInput
+      id="name"
+      type="text"
+      formControlName="name"
+    />
+
+    @if (monitorForm.controls.name.touched) {
+      @if (monitorForm.controls.name.hasError('required')) {
+        <p>Name is required.</p>
+      }
+      @if (monitorForm.controls.name.hasError('minlength')) {
+        <p>Name must contain at least 3 characters.</p>
+      }
+    }
+  </div>
+
+  <div>
+    <label for="location">Location</label>
+    <input
+      id="location"
+      type="text"
+      formControlName="location"
+    />
+
+    @if (monitorForm.controls.location.touched &&
+         monitorForm.controls.location.hasError('required')) {
+      <p>Location is required.</p>
+    }
+  </div>
+
+  <div>
+    <label for="installedOn">Installed on</label>
+    <input
+      id="installedOn"
+      type="date"
+      formControlName="installedOn"
+    />
+
+    @if (monitorForm.controls.installedOn.touched &&
+         monitorForm.controls.installedOn.hasError('required')) {
+      <p>Installation date is required.</p>
+    }
+  </div>
+
+  <div>
+    <label for="online">Online</label>
+    <input
+      id="online"
+      type="checkbox"
+      formControlName="online"
+    />
+  </div>
+
+  <div>
+    <label for="pm25">PM2.5</label>
+    <input
+      id="pm25"
+      type="number"
+      min="0"
+      max="1000"
+      formControlName="pm25"
+    />
+
+    @if (monitorForm.controls.pm25.touched) {
+      @if (monitorForm.controls.pm25.hasError('min')) {
+        <p>PM2.5 cannot be less than 0.</p>
+      }
+      @if (monitorForm.controls.pm25.hasError('max')) {
+        <p>PM2.5 cannot be greater than 1000.</p>
+      }
+      @if (monitorForm.controls.pm25.hasError('pattern')) {
+        <p>Please enter a valid number.</p>
+      }
+    }
+  </div>
+
+  <button type="submit">Save</button>
+  <button type="button" (click)="onCancel()">Cancel</button>
+
+</form>

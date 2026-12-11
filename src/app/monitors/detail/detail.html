@@ -1,0 +1,25 @@
+@if(notfound){
+   <div class="alert alert-warning mt-4" role="alert">monitor Not found</div>
+}
+@else if(loading){
+    <p>Loading…</p>
+}
+@else {
+<app-card>
+    <div card-title>
+  {{monitor.name}}
+    </div>
+    <div>
+        <p><strong>Location</strong>:    {{monitor.location}}</p>
+        <p><strong>InstallOn</strong>:    {{monitor.installedOn | date:'MMM dd,yyyy'}}</p>
+        <p><strong>Status</strong>:    <span class="badge" [ngClass]="monitor.online ? 'bg-success':'bg-secondary'">{{monitor.online ? 'Online' :'Offline'}}</span></p>
+        <p><strong>pm25</strong>:    {{monitor.pm25 |airQuality}} - {{monitor.pm25 |airQuality : 'level'}}</p>
+        <p><strong>Last sync</strong>:    {{monitor.lastSyncAt | date:'dd MMM yyyy, hh:mm'}}</p>
+    </div>
+    <div class="d-flex gap-3" card-actions>
+        <button class="btn btn-outline-secondary" routerLink="/monitors">Back</button>
+        <button class="btn btn-outline-danger" (click)="Delete()">Delete</button>
+    </div>
+</app-card>
+}
+
