@@ -1,13 +1,18 @@
+  <app-card>
+<div card-title>
+    <h2>Add Monitor</h2>
+</div>
 
 <form [formGroup]="monitorForm" (ngSubmit)="onSave()">
 
-  <h2>Add Monitor</h2>
-@if(error){
+<div>
+  @if(error){
   <p class="alert alert-danger">{{error}}</p>
 }
   <div>
     <label for="name">Name </label>
     <input
+    class="form-control mb-3"
       #nameInput
       id="name"
       type="text"
@@ -27,6 +32,7 @@
   <div>
     <label for="location">Location</label>
     <input
+    class="form-control mb-3"
       id="location"
       type="text"
       formControlName="location"
@@ -41,6 +47,7 @@
   <div>
     <label for="installedOn">Installed on</label>
     <input
+    class="form-control mb-3"
       id="installedOn"
       type="date"
       formControlName="installedOn"
@@ -55,6 +62,7 @@
   <div>
     <label for="online">Online</label>
     <input
+    class="mb-3"
       id="online"
       type="checkbox"
       formControlName="online"
@@ -64,6 +72,7 @@
   <div>
     <label for="pm25">PM2.5</label>
     <input
+    class="form-control mb-3"
       id="pm25"
       type="number"
       min="0"
@@ -84,7 +93,10 @@
     }
   </div>
 
-  <button type="submit" [disabled]="saving">Save</button>
-  <button type="button" (click)="onCancel()">Cancel</button>
-
+</div>
+ <div card-actions class="d-flex gap-3">
+   <button type="submit" class="btn btn-primary" [disabled]="saving">Save</button>
+  <button type="button" class="btn btn-outline-secondary" (click)="onCancel()">Cancel</button>
+ </div>
 </form>
+</app-card>

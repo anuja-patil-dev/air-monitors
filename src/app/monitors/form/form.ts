@@ -4,9 +4,10 @@ import { FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { MonitorsService } from '../service/monitors-service';
 import { Monitor } from '../monitor.model';
+import { Card } from '../../shared/card/card';
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule,Card],
   selector: 'app-form',
   styleUrl: './form.scss',
   templateUrl: './form.html',
