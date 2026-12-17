@@ -12,11 +12,12 @@ export class SummaryBar implements OnChanges {
   @Input() monitors:Monitor[]=[]
   total:number=0
   online:number=0
-  avrage:number |null=0
+  avrage:number |null=null
   ngOnChanges(changes: SimpleChanges): void {
     this.total=this.monitors.length;
     this.online=this.monitors.filter(i=>i.online).length
     const reading=this.monitors.map(m=>m.pm25).filter(v=>v!=null)
-    this.avrage=reading.reduce((sum,v)=>sum+v,0)/reading.length
+    this.avrage= reading.length ? reading.reduce((sum,v)=>sum+v,0)/reading.length : null
+    
   }
 }
