@@ -44,6 +44,24 @@
       "pm25": 11,
       "lastSyncAt": null,
       "id": 6
+    },
+    {
+      "name": "Anuja",
+      "location": "asads",
+      "installedOn": "2026-12-03",
+      "online": true,
+      "pm25": 90,
+      "lastSyncAt": null,
+      "id": 7
+    },
+    {
+      "name": "Anuja",
+      "location": "o;k;l",
+      "installedOn": "2026-12-16",
+      "online": true,
+      "pm25": 98,
+      "lastSyncAt": null,
+      "id": 8
     }
   ]
 }

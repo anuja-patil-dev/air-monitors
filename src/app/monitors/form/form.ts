@@ -12,7 +12,8 @@ import { Monitor } from '../monitor.model';
   templateUrl: './form.html',
 })
 export class Form implements AfterViewInit {
-
+ saving:boolean=false
+ error:string=''
   constructor(
     private fb: FormBuilder,
     private router: Router,
@@ -46,7 +47,7 @@ export class Form implements AfterViewInit {
     this.nameInput.nativeElement.focus();
   }
 
- onSave(): void {
+async onSave(): Promise<void> {
   if (this.monitorForm.invalid) {
     this.monitorForm.markAllAsTouched();
     return;
@@ -62,10 +63,19 @@ export class Form implements AfterViewInit {
     pm25: formValue.pm25,
     lastSyncAt: null
   };
-
-  this.monitorService.create(monitor);
-
+try{
+  this.saving=true
+ await this.monitorService.create(monitor);
+this.saving=false
   this.router.navigate(['/monitors']);
+}
+catch{
+
+this.error='Could not save. Try again'
+}
+finally{
+  this.saving=false
+}
 }
 
   onCancel(): void {
