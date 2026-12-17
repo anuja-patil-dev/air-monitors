@@ -7,7 +7,17 @@
             <button routerLink="/monitors/new" class="btn btn-primary">Add monitor</button>
         </div>
     </div>
+
+
 <div>
+    @if(loading){
+    <p>Loading…</p>
+}
+@else if (geterror) {
+    <p class="alert alert-danger">{{geterror}}</p>
+}
+@else {
+    <div>
    <app-summary-bar [monitors]="monitors"></app-summary-bar>
     <input type="text" placeholder="search here" [formControl]="search" class="form-control">
 </div>
@@ -28,13 +38,6 @@
             Levels
         </button>
     </div>
-
-<div>
-    @if(loading){
-    <p>Loading…</p>
-}
-@else {
-    
         <table class="table borded">
             <thead>
                 <tr>
@@ -67,7 +70,7 @@
                 }
                 @empty {
                     <tr>
-                        <td colspan="3">No monitors found</td>
+                        <td colspan="5">No monitors found</td>
                     </tr>
                 }
             </tbody>
