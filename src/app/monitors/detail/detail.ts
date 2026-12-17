@@ -42,7 +42,7 @@ export class Detail implements OnInit {
      }
   }
   async Delete(){
-    if(!confirm(`Delete ${this.monitor.name}`)){
+    if(!confirm(`Delete Test Bench?`)){
       return
     }
     try{

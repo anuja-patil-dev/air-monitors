@@ -6,7 +6,7 @@ import { Pipe, PipeTransform } from '@angular/core';
 export class AirQualityPipe implements PipeTransform {
   transform(value:number | null| undefined,mode:'value' | 'level'='value'): string {
     if(value === null || value=== undefined){
-      return '– '
+      return '–'
     }
     if(mode === 'value'){
      return `${value.toFixed(1)} µg/m³`
