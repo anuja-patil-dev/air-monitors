@@ -48,7 +48,7 @@
                         PM2.5
                     </th>
                     <th>
-                        lastSyncAt
+                        Last sync
                     </th>
                     <th>
                         Status
@@ -61,7 +61,7 @@
                         <td><a href="" [routerLink]="[monitor.id]">{{monitor.name}}</a></td>
                         <td>{{monitor.location}}</td>
                         <td>{{monitor.pm25 | airQuality:mode }}</td>
-                        <td>{{monitor.lastSyncAt | date:'d MMM, HH:mm'}}</td>
+                        <td>{{monitor.lastSyncAt ? (monitor.lastSyncAt | date:'d MMM, HH:mm') :'Never'}}</td>
                         <td ><span class="badge" [ngClass]="monitor.online ? 'bg-success' : 'bg-secondary'">{{monitor.online  ? 'Online' :'Offline'}}</span></td>
                     </tr>
                 }
